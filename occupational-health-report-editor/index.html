@@ -404,8 +404,8 @@ body{background:#e8edf3;color:#263e47}
 .ribbon-shell .font-field .numeric-size{width:57px!important;min-width:57px!important;max-width:57px!important}
 .ribbon-shell .ribbon-select-button{background:#fff;border-color:#d5dfe9;color:#2a3f55;border-radius:7px}
 .ribbon-shell .style-gallery{height:90px;background:#f1f4f8;border-color:#d9e2eb;padding:5px;gap:5px}
-.ribbon-shell .style-gallery .stylegrid{grid-template-columns:repeat(3,60px);gap:5px}
-.ribbon-shell .style-gallery .stylebox{width:60px;height:75px;min-height:75px;border-color:#d9e1ea}
+.ribbon-shell .style-gallery .stylegrid{grid-template-columns:repeat(4,54px);gap:5px}
+.ribbon-shell .style-gallery .stylebox{width:54px;height:75px;min-height:75px;border-color:#d9e1ea}
 .ribbon-shell .stylebox.active,.ribbon-shell .stylebox.selected{background:#dfe9f4;border-color:#779abe;color:#1e4a78}
 .ribbon-shell .style-nav{width:49px}.ribbon-shell .style-nav button{font-size:10.5px!important;background:#fff;border-color:#d9e2eb}
 .ribbon-shell .edit-tools-row .rib-big{height:86px;min-height:86px;min-width:62px;width:62px}
@@ -673,7 +673,7 @@ body,.app{background:#f3f7fb}
 
 /* V14: compact controls, consistent menu previews and full-bleed side panel */
 .all-tools-toggle{gap:3px;line-height:1.3;font-size:11.5px;white-space:nowrap}
-.all-tools-toggle span{display:block;white-space:nowrap}
+.all-tools-toggle span{display:block;white-space:nowrap}.all-tools-toggle .expand-icon{display:block;width:19px;height:19px;flex:none;color:#50677f;margin-bottom:1px}
 .right{overflow:hidden;border-radius:8px;background:#fcfdff}
 .panelbody{background:#fcfdff;scrollbar-gutter:auto;scrollbar-width:thin;scrollbar-color:#c0cbd7 transparent;overflow-y:auto;overflow-x:hidden}
 .panelbody::-webkit-scrollbar{width:6px}.panelbody::-webkit-scrollbar-track{background:transparent}.panelbody::-webkit-scrollbar-thumb{background:#c4ced9;border-radius:8px;border:0}
@@ -720,7 +720,7 @@ body,.app{background:#f3f7fb}
 <button class="top-icon" data-action="undoDoc" data-tip="撤销" aria-label="撤销" disabled></button><button class="top-icon" data-action="redoDoc" data-tip="重做" aria-label="重做" disabled></button><span class="top-separator"></span>
 <button class="top-icon" data-action="togglePreview" data-tip="预览" aria-label="预览" aria-pressed="false"></button><button class="top-icon" data-action="save" data-tip="保存" aria-label="保存"></button><button class="top-icon" data-action="print" data-tip="打印" aria-label="打印"></button><button class="top-icon" data-action="history" data-tip="修改记录" aria-label="修改记录" aria-pressed="false"></button><span class="top-separator"></span><button class="primary export-pdf" data-action="exportPDF">导出 PDF</button></div></header>
 
-<div class="ribbon-shell" id="ribbonShell"><div class="tools ribbon" id="tools"></div><button id="allToolsToggle" class="all-tools-toggle" aria-expanded="false" data-action="allToolsToggle"><span>展开</span><span>所有工具</span></button></div><div class="context-tools hidden" id="contextTools"></div><div id="findDialog" class="hidden" role="region" aria-label="查找与替换"></div>
+<div class="ribbon-shell" id="ribbonShell"><div class="tools ribbon" id="tools"></div><button id="allToolsToggle" class="all-tools-toggle" aria-expanded="false" data-action="allToolsToggle"><svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg><span>展开</span><span>所有工具</span></button></div><div class="context-tools hidden" id="contextTools"></div><div id="findDialog" class="hidden" role="region" aria-label="查找与替换"></div>
 <main class="workspace"><button id="showLeft" class="directory-float hidden" data-action="toggleLeft" aria-expanded="false" aria-label="展开目录"><span>›</span>展开目录</button>
 <aside class="left" id="left"><div class="sidehead">文档目录<button class="ghost" data-action="toggleLeft" aria-label="收起目录" aria-expanded="true">‹</button></div><div class="directory-actions"><button data-action="tocTemplate" data-dropdown="true" aria-expanded="false" aria-label="目录模板"><span class="dir-ico" id="dirTemplateIcon"></span>目录模板 <span>▾</span></button><button data-action="updateTOC" aria-label="更新目录"><span class="dir-ico" id="dirUpdateIcon"></span>更新目录</button></div><div class="outline" id="outline"></div></aside>
 <section class="middle"><div class="paperarea" id="paperarea"><div class="paperlist" id="paperlist">
@@ -840,12 +840,13 @@ const sm=(label,c,tip,val='',icon='')=>{const name=labelFor(tip);return '<button
 const actionSmall=(label,a,icon='',tip='')=>{const name=labelFor(tip||label);return '<button class="rib-small '+(name.length>3?'wide':'')+'" data-action="'+a+'" title="'+esc(tip||label)+'" aria-label="'+esc(name)+'">'+nameMark(icon?glyph(icon):label,name)+'</button>'};
 const colTool=(id,mark,name,color)=>'<label class="color-tool" title="'+esc(name)+'"><span class="ribbon-mark">'+mark+'</span><input type="color" id="'+id+'" value="'+color+'" aria-label="'+esc(name)+'"><span class="ribbon-name">'+esc(name)+'</span></label>';
 const styleItems=[['p','正文','正文'],['h1','标题 1','一级标题'],['h2','标题 2','二级标题'],['h3','标题 3','三级标题'],['h4','标题 4','四级标题'],['h5','标题 5','五级标题'],['h6','标题 6','六级标题'],['h7','标题 7','七级标题'],['h8','标题 8','八级标题'],['h9','标题 9','九级标题'],['doc-title','文档标题','不进目录'],['subtitle','副标题','辅助标题'],['caption','题注','图表说明'],['quote','引用','引用段落'],['note','注释','说明文字'],['body-compact','紧凑正文','单倍排版']];
+const STYLE_PAGE_SIZE=4;
 let stylePageIndex=0,currentReportStyle='p';
 function styleCard(x){return '<button class="stylebox '+(x[0]===currentReportStyle?'current':'')+'" data-style-choice="'+x[0]+'" title="应用'+x[1]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>'}
-function gallery(){return '<div class="style-gallery"><div class="stylegrid" id="styleCards">'+styleItems.slice(stylePageIndex*3,stylePageIndex*3+3).map(styleCard).join('')+'</div><div class="style-nav"><button data-action="stylePrev" title="上一组样式"><span>⌃</span>上一组</button><button data-action="styleNext" title="下一组样式"><span>⌄</span>下一组</button><button data-action="styleMore" title="展开全部样式"><span>▾</span>更多</button></div></div>'}
-function updateGallery(){if($('#styleCards'))$('#styleCards').innerHTML=styleItems.slice(stylePageIndex*3,stylePageIndex*3+3).map(styleCard).join('')}
+function gallery(){return '<div class="style-gallery"><div class="stylegrid" id="styleCards">'+styleItems.slice(stylePageIndex*STYLE_PAGE_SIZE,(stylePageIndex+1)*STYLE_PAGE_SIZE).map(styleCard).join('')+'</div><div class="style-nav"><button data-action="stylePrev" title="上一组样式"><span>⌃</span>上一组</button><button data-action="styleNext" title="下一组样式"><span>⌄</span>下一组</button><button data-action="styleMore" title="展开全部样式"><span>▾</span>更多</button></div></div>'}
+function updateGallery(){if($('#styleCards'))$('#styleCards').innerHTML=styleItems.slice(stylePageIndex*STYLE_PAGE_SIZE,(stylePageIndex+1)*STYLE_PAGE_SIZE).map(styleCard).join('')}
 function openStyles(){const box=$('#stylePicker');if(!box.classList.contains('hidden')){box.classList.add('hidden');return}const b=$('[data-action="styleMore"]');box.innerHTML='<div class="picker-head">全部段落样式<button class="ghost" data-action="closeStyles">关闭 ×</button></div><div class="picker-options">'+styleItems.map(styleCard).join('')+'</div>';box.classList.remove('hidden');const r=b.getBoundingClientRect();box.style.top=Math.min(innerHeight-box.offsetHeight-8,r.bottom+7)+'px';box.style.left=Math.max(8,Math.min(innerWidth-box.offsetWidth-8,r.right-box.offsetWidth))+'px'}
-function applyReportStyle(style){if(!ensureEditable())return;restore();const node=selectionHolder();if(!node?.isConnected)return toast('请选择正文内容');const heading=/^h[1-9]$/.test(style);let b=node.closest('p,h1,h2,h3,h4,h5,h6,[data-outline-level],li,td,th');if(!b||b.matches('td,th')){toast('请在普通正文段落中应用标题样式');return}const lvl=heading?Number(style.slice(1)):0,tag=lvl>0&&lvl<=6?style:'p';let el=b;if(b.tagName.toLowerCase()!==tag){el=document.createElement(tag);el.innerHTML=b.innerHTML;if(b.id)el.id=b.id;b.replaceWith(el)}else{const keepId=el.id;el.removeAttribute('style');el.removeAttribute('data-report-style');el.removeAttribute('data-outline-level');el.removeAttribute('role');el.removeAttribute('aria-level');if(keepId)el.id=keepId}if(lvl>6){el.dataset.outlineLevel=lvl;el.setAttribute('role','heading');el.setAttribute('aria-level',String(lvl))}else if(!heading&&style!=='p'){el.dataset.reportStyle=style}currentReportStyle=style;stylePageIndex=Math.floor(styleItems.findIndex(x=>x[0]===style)/3);lastBlock=el;const r=document.createRange();r.selectNodeContents(el);r.collapse(false);range=r;restore();$('#stylePicker').classList.add('hidden');updateGallery();mark();buildOutline();toast('已应用 '+(styleItems.find(x=>x[0]===style)?.[1]||style))}
+function applyReportStyle(style){if(!ensureEditable())return;restore();const node=selectionHolder();if(!node?.isConnected)return toast('请选择正文内容');const heading=/^h[1-9]$/.test(style);let b=node.closest('p,h1,h2,h3,h4,h5,h6,[data-outline-level],li,td,th');if(!b||b.matches('td,th')){toast('请在普通正文段落中应用标题样式');return}const lvl=heading?Number(style.slice(1)):0,tag=lvl>0&&lvl<=6?style:'p';let el=b;if(b.tagName.toLowerCase()!==tag){el=document.createElement(tag);el.innerHTML=b.innerHTML;if(b.id)el.id=b.id;b.replaceWith(el)}else{const keepId=el.id;el.removeAttribute('style');el.removeAttribute('data-report-style');el.removeAttribute('data-outline-level');el.removeAttribute('role');el.removeAttribute('aria-level');if(keepId)el.id=keepId}if(lvl>6){el.dataset.outlineLevel=lvl;el.setAttribute('role','heading');el.setAttribute('aria-level',String(lvl))}else if(!heading&&style!=='p'){el.dataset.reportStyle=style}currentReportStyle=style;stylePageIndex=Math.floor(styleItems.findIndex(x=>x[0]===style)/STYLE_PAGE_SIZE);lastBlock=el;const r=document.createRange();r.selectNodeContents(el);r.collapse(false);range=r;restore();$('#stylePicker').classList.add('hidden');updateGallery();mark();buildOutline();toast('已应用 '+(styleItems.find(x=>x[0]===style)?.[1]||style))}
 const rg=(name,content)=>'<div class="rib-group"><div class="rib-main">'+content+'</div></div>';
 const rr=(content)=>'<div class="rib-row">'+content+'</div>';
 const rs=(...content)=>'<div class="rib-stack">'+content.join('')+'</div>';
@@ -1073,7 +1074,7 @@ function fitRibbon(){
    overflow=true;
   });
  }
- toggle.setAttribute('aria-expanded',String(toolsExpanded));toggle.innerHTML='<span>'+(toolsExpanded?'收起':'展开')+'</span><span>所有工具</span>';
+ toggle.setAttribute('aria-expanded',String(toolsExpanded));toggle.innerHTML='<svg class="expand-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="'+(toolsExpanded?'m6 15 6-6 6 6':'m6 9 6 6 6-6')+'"/></svg><span>'+(toolsExpanded?'收起':'展开')+'</span><span>所有工具</span>';
 }
 window.addEventListener('resize',()=>{fitRibbon();if(dropAnchor)positionDrop()});
 let contextMode='';
@@ -1346,8 +1347,8 @@ if(a==='selectAll'){const docs=$$('.editable');if(!docs.length)return;const r=do
 
 if(['clearDirect','scriptMenu','textEffects','bulletMenu','numberMenu','textWidth','paraDirection','distributed'].includes(a)&&!ensureEditable())return;
 switch(a){
-case'stylePrev':stylePageIndex=(stylePageIndex+Math.ceil(styleItems.length/3)-1)%Math.ceil(styleItems.length/3);updateGallery();return;
-case'styleNext':stylePageIndex=(stylePageIndex+1)%Math.ceil(styleItems.length/3);updateGallery();return;
+case'stylePrev':stylePageIndex=(stylePageIndex+Math.ceil(styleItems.length/STYLE_PAGE_SIZE)-1)%Math.ceil(styleItems.length/STYLE_PAGE_SIZE);updateGallery();return;
+case'styleNext':stylePageIndex=(stylePageIndex+1)%Math.ceil(styleItems.length/STYLE_PAGE_SIZE);updateGallery();return;
 case'styleMore':openStyles();return;
 case'closeStyles':$('#stylePicker').classList.add('hidden');return;
 case'clearDirect':cmd('removeFormat');return;
