@@ -104,6 +104,18 @@
 @media(max-width:760px){:root{--nav:0px}.main{padding:13px 10px}.filter{padding:14px}.filter-grid{grid-template-columns:1fr 1fr;gap:10px}.date-field,.filter-actions{grid-column:span 2}.filter-actions{justify-content:flex-end}.detail-layout{grid-template-columns:1fr}.project-detail-grid>div{padding:10px 9px}.project-detail-grid>div.wide{padding:10px 9px}}
 @media(max-width:470px){.project-detail-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.project-detail-grid>div:nth-child(3n){border-right:1px solid #e8eff6}.project-detail-grid>div:nth-child(2n){border-right:0}}
 
+
+/* Compact segmented control; discreet view actions */
+.list-top{min-height:48px;padding:7px 16px}
+.process-tabs{padding:3px;gap:2px;border-radius:8px;background:#f1f5f9;width:fit-content;max-width:100%;flex:0 1 auto}
+.process-tab{min-height:28px;padding:3px 9px;gap:5px;border-radius:6px;font-size:12px;font-weight:500;line-height:1.5}
+.process-tab[aria-selected=true]{font-weight:600;box-shadow:0 1px 2px #2d49600d}
+.process-tab-count{min-width:18px;padding:0 5px;font-size:10px;line-height:1.65}
+.row-op,.reminder-card-action .row-op{min-width:0;min-height:30px;padding:5px 9px;background:transparent;border:1px solid transparent;border-radius:6px;color:#4d769c;font-size:12px;font-weight:500;box-shadow:none}
+.row-op:hover,.reminder-card-action .row-op:hover{background:#edf5fc;border-color:#d8e8f7;color:#196eb7;box-shadow:none}
+.row-op:focus-visible,.reminder-card-action .row-op:focus-visible{outline:2px solid #a5c9ec;outline-offset:2px}
+@media(max-width:460px){.list-top{padding:6px 9px}.process-tabs{flex-basis:auto}.process-tab{padding:3px 6px;gap:4px;font-size:11px}}
+
 </style></head>
 <body>
 <aside class="sidebar"><div class="brand"><div class="brand-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6Z" fill="#fff" stroke="none"/><path d="M12 8v8M8 12h8" stroke="#248ce6" stroke-width="2.7"/></svg></div><div><strong>职业健康管家</strong><small>服务综合管理系统</small></div></div><nav class="nav" id="nav"></nav></aside>
@@ -218,7 +230,7 @@ function detailItem(label,value,wide=false){return '<div '+(wide?'class="wide"':
 function people(r){if(!['sus','con'].includes(r.type))return [];return [{name:r.employee,org:r.agency,number:r.id,conclusion:r.type==='sus'?'疑似职业性矽肺':'职业禁忌证',opinion:'按体检机构意见妥善处置',category:defs[r.type].name}]}
 function peopleTable(r){let list=people(r);if(!list.length)return '';return '<section class="section people-section"><h3>'+defs[r.type].name+'人员 <span class="people-count">'+list.length+' 人</span></h3><div class="people-table-wrap"><table class="child-table"><thead><tr><th>姓名</th><th>体检机构</th><th>体检编号</th><th>体检结论</th><th>处理意见</th><th>人员类别</th></tr></thead><tbody>'+list.map(p=>'<tr>'+['name','org','number','conclusion','opinion','category'].map(k=>'<td>'+esc(p[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>'}
 function renderDetail(){let r=data.find(x=>x.id===selectedId);if(!r)return;let d=defs[r.type];$('modalTitle').textContent='预警详情';$('modalStatus').innerHTML=riskTag(r.type)+' '+processTag(r);$('detailRiskIcon').className='modal-head-icon risk-icon-'+r.type;$('detailRiskIcon').innerHTML=riskIcons[r.type];$('modalSubtitle').textContent=r.client;
-let left='<div class="context-col">'+peopleTable(r)+'<section class="section"><h3>项目信息</h3><div class="project-detail"><div class="project-detail-grid">'+detailItem('服务项目名称',r.project)+detailItem('状态',r.projectState)+detailItem('类别',defs[r.type].name)+detailItem('委托方',r.client)+detailItem('受托方',r.agency)+detailItem('服务团队',r.team)+detailItem('录入时间',r.created)+detailItem('处理人',r.history[0]?.operator||'—')+detailItem('处理时间',r.history[0]?.time||'—')+detailItem('处理状态',r.history.length?stateLabels[r.status]:'未处理')+detailItem('预警内容',riskMessage(r),true)+'</div></div></section></div>';
+let left='<div class="context-col">'+peopleTable(r)+'<section class="section"><h3>项目信息</h3><div class="project-detail"><div class="project-detail-grid">'+detailItem('服务项目名称',r.project)+detailItem('状态',r.projectState)+detailItem('类别',defs[r.type].name)+detailItem('委托方',r.client)+detailItem('受托方',r.agency)+detailItem('服务团队',r.team)+detailItem('录入时间',r.created)+detailItem('处理人',r.history[0]?.operator||'—')+detailItem('处理时间',r.history[0]?.time||'—')+detailItem('处理状态',r.history.length?stateLabels[r.status]:'未处理')+'</div></div></section></div>';
 let right='<div class="process-col"><section class="section"><h3>'+ (mode==='edit'?'风险处理':'处理结果')+'</h3>';
 if(mode==='edit'){right+='<div class="form-card"><div class="form-label">处理状态 <span class="star">*</span></div><div class="choices">'+['resolved','unresolved'].map(s=>'<label class="choice '+(s===draftStatus?'selected':'')+'"><input type="radio" name="treatment" value="'+s+'" '+(s===draftStatus?'checked':'')+' onchange="chooseStatus(this.value)"><span>'+stateLabels[s]+'</span></label>').join('')+'</div><div class="form-label">处理结果 <span class="optional">（选填）</span></div><textarea class="textarea" placeholder="请输入处理情况或后续计划" maxlength="500" oninput="updateNote(this.value)">'+esc(draftNote)+'</textarea><div class="note-count" id="noteCount">'+draftNote.length+'/500</div></div></section>'}
 else right+='<div class="read-result"><div class="result-status">'+statusTag(r.status)+'</div><div>'+(r.note?esc(r.note):'未填写处理结果')+'</div></div></section>';
