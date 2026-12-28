@@ -133,6 +133,19 @@
 .filter-actions .primary:hover{background:#e3f0fc;border-color:#a8cdec;color:#246aad;box-shadow:none}
 .filter-actions .primary .icon{stroke-width:1.65}
 
+
+/* Content-driven height eliminates empty space below the warning list. */
+.reminder-dialog{height:auto;max-height:min(770px,calc(100dvh - 40px))}
+.reminder-list{flex:0 1 auto;min-height:0;padding-bottom:12px}
+.reminder-card:last-child{margin-bottom:0}
+.reminder-footer{padding-top:10px;padding-bottom:10px}
+.child-table{min-width:480px}
+.child-table th:nth-child(1){width:60px}
+.child-table th:nth-child(2){width:25%}
+.child-table th:nth-child(3){width:90px}
+.child-table th:nth-child(4){width:23%}
+.child-table th:nth-child(5){width:auto}
+@media(max-width:760px){.reminder-dialog{height:auto;max-height:calc(100dvh - 14px)}.reminder-list{padding-bottom:10px}}
 </style></head>
 <body>
 <aside class="sidebar"><div class="brand"><div class="brand-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6Z" fill="#fff" stroke="none"/><path d="M12 8v8M8 12h8" stroke="#248ce6" stroke-width="2.7"/></svg></div><div><strong>职业健康管家</strong><small>服务综合管理系统</small></div></div><nav class="nav" id="nav"></nav></aside>
@@ -245,7 +258,7 @@ function closeDetail(){if(!selectedId)return true;if(!canLeave())return false;fi
 const alertIcon='<svg class="icon" viewBox="0 0 24 24"><path d="M10 4 2.7 17a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L14 4a2.2 2.2 0 0 0-4 0ZM12 9v4.5m0 3.2h.01"/></svg>';
 function detailItem(label,value,wide=false){return '<div '+(wide?'class="wide"':'')+'><label>'+label+'</label>'+esc(value)+'</div>'}
 function people(r){if(!['sus','con'].includes(r.type))return [];return [{name:r.employee,org:r.agency,number:r.id,conclusion:r.type==='sus'?'疑似职业性矽肺':'职业禁忌证',opinion:'按体检机构意见妥善处置',category:defs[r.type].name}]}
-function peopleTable(r){let list=people(r);if(!list.length)return '';return '<section class="section people-section"><h3>'+defs[r.type].name+'人员 <span class="people-count">'+list.length+' 人</span></h3><div class="people-table-wrap"><table class="child-table"><thead><tr><th>姓名</th><th>体检机构</th><th>体检编号</th><th>体检结论</th><th>处理意见</th><th>人员类别</th></tr></thead><tbody>'+list.map(p=>'<tr>'+['name','org','number','conclusion','opinion','category'].map(k=>'<td>'+esc(p[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>'}
+function peopleTable(r){let list=people(r);if(!list.length)return '';return '<section class="section people-section"><h3>'+defs[r.type].name+'人员 <span class="people-count">'+list.length+' 人</span></h3><div class="people-table-wrap"><table class="child-table"><thead><tr><th>姓名</th><th>体检机构</th><th>体检编号</th><th>体检结论</th><th>处理意见</th></tr></thead><tbody>'+list.map(p=>'<tr>'+['name','org','number','conclusion','opinion'].map(k=>'<td>'+esc(p[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></section>'}
 function renderDetail(){let r=data.find(x=>x.id===selectedId);if(!r)return;let d=defs[r.type];$('modalTitle').textContent='预警详情';$('modalStatus').innerHTML=riskTag(r.type)+' '+processTag(r);$('detailRiskIcon').className='modal-head-icon risk-icon-'+r.type;$('detailRiskIcon').innerHTML=riskIcons[r.type];$('modalSubtitle').textContent=r.client;
 let left='<div class="context-col">'+peopleTable(r)+'<section class="section"><h3>项目信息</h3><div class="project-detail"><div class="project-detail-grid">'+detailItem('服务项目名称',r.project)+detailItem('状态',r.projectState)+detailItem('类别',defs[r.type].name)+detailItem('委托方',r.client)+detailItem('受托方',r.agency)+detailItem('服务团队',r.team)+detailItem('录入时间',r.created)+detailItem('处理人',r.history[0]?.operator||'—')+detailItem('处理时间',r.history[0]?.time||'—')+detailItem('处理状态',r.history.length?stateLabels[r.status]:'未处理')+'</div></div></section></div>';
 let right='<div class="process-col"><section class="section"><h3>'+ (mode==='edit'?'风险处理':'处理结果')+'</h3>';
