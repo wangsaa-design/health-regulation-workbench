@@ -116,6 +116,23 @@
 .row-op:focus-visible,.reminder-card-action .row-op:focus-visible{outline:2px solid #a5c9ec;outline-offset:2px}
 @media(max-width:460px){.list-top{padding:6px 9px}.process-tabs{flex-basis:auto}.process-tab{padding:3px 6px;gap:4px;font-size:11px}}
 
+
+/* Low-emphasis outlined and secondary actions. Both warning entries share the same appearance. */
+.row-op,.reminder-card-action .row-op{
+  min-height:31px;padding:5px 11px;border:1px solid transparent;border-radius:7px;
+  background:linear-gradient(white,white) padding-box,linear-gradient(135deg,#c5ddf3,#91b8db 55%,#dce9f5) border-box;
+  color:#3975a7;font-weight:500;box-shadow:none;
+}
+.row-op:hover,.reminder-card-action .row-op:hover{
+  border-color:transparent;background:linear-gradient(#f4f9fe,#f4f9fe) padding-box,linear-gradient(135deg,#9ac6eb,#71a7d8,#c8dff3) border-box;
+  color:#226bb1;box-shadow:none;
+}
+.filter-actions .primary{
+  background:#eef6fd;border:1px solid #c4dcf1;color:#3674aa;box-shadow:none;font-weight:550;
+}
+.filter-actions .primary:hover{background:#e3f0fc;border-color:#a8cdec;color:#246aad;box-shadow:none}
+.filter-actions .primary .icon{stroke-width:1.65}
+
 </style></head>
 <body>
 <aside class="sidebar"><div class="brand"><div class="brand-logo"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6Z" fill="#fff" stroke="none"/><path d="M12 8v8M8 12h8" stroke="#248ce6" stroke-width="2.7"/></svg></div><div><strong>职业健康管家</strong><small>服务综合管理系统</small></div></div><nav class="nav" id="nav"></nav></aside>
